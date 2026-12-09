@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #141416;
+  --color-acid-lime: #DDF247;
+  --color-teal-bar: #2DD4BF;
+  --color-teal-deep: #0D9488;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #E5E7EB;
+    color: #141416;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Subtle dot-grid background on the inner white sheet */
+.bg-dot-grid {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(#D1D5DB 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Neo-brutalist card & button primitives */
+.neo-card {
+  border: 1.4px solid #141416;
+  box-shadow: 3px 3px 0px #141416;
+}
+
+.neo-card-sm {
+  border: 1.4px solid #141416;
+  box-shadow: 2px 2px 0px #141416;
+}
+
+.neo-pill {
+  border: 1.4px solid #141416;
+  box-shadow: 2px 2px 0px #141416;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.neo-pill:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #141416;
+}
+
+.neo-pill:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #141416;
+}
+
+/* Striped teal progress bar */
+.bg-striped-teal {
+  background-color: #2DD4BF;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #2DD4BF,
+    #2DD4BF 6px,
+    #0D9488 6px,
+    #0D9488 10px
+  );
+}
+
+/* Cream and lavender KPI gradients */
+.bg-kpi-cream {
+  background: linear-gradient(135deg, #FFFDF7 0%, #FEF3C7 100%);
+}
+
+.bg-kpi-lavender {
+  background: linear-gradient(135deg, #F8F7FF 0%, #E4E1FF 100%);
+}
+
+/* Custom range slider for Create Task modal */
+input[type="range"].neo-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].neo-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 9999px;
+  background: #DDF247;
+  border: 1.6px solid #141416;
+  box-shadow: 1.5px 1.5px 0px #141416;
+  margin-top: -5px;
+}
+
+input[type="range"].neo-slider::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 9999px;
+  background: #DDF247;
+  border: 1.6px solid #141416;
+  box-shadow: 1.5px 1.5px 0px #141416;
+}
