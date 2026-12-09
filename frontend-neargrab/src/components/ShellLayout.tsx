@@ -109,7 +109,7 @@ export function ShellLayout({
 
         {/* Mobile Collapsible Nav */}
         {mobileMenuOpen && (
-          <div className="md:hidden mx-2 mb-3 rounded-2xl border border-zinc-800 bg-[#1C1C20] p-3 space-y-2">
+          <div className="md:hidden absolute left-2 right-2 top-[72px] z-50 rounded-2xl border border-zinc-800 bg-[#1C1C20] p-3 space-y-2 shadow-2xl">
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}

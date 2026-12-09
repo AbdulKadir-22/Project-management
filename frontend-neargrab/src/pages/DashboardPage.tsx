@@ -42,7 +42,6 @@ export function DashboardPage() {
 
   const isAdmin = Boolean(authUser);
   const [selectedTag, setSelectedTag] = useState<string>('All');
-  const [mobileColumn, setMobileColumn] = useState<TaskStatus>('todo');
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [activeTask, setActiveTask] = useState<TaskItem | null>(null);
 
@@ -307,29 +306,6 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {/* Mobile Column Switcher (< 768px) */}
-      <div className="mb-4 grid grid-cols-4 gap-1.5 md:hidden">
-        {COLUMNS.map((col) => {
-          const active = mobileColumn === col.status;
-          const count = filteredBoard[col.status].length;
-          return (
-            <button
-              key={col.status}
-              type="button"
-              onClick={() => setMobileColumn(col.status)}
-              className={`rounded-xl border-[1.4px] px-2 py-2 text-center text-[11.5px] font-semibold transition-all ${
-                active
-                  ? 'border-[#141416] bg-[#DDF247] text-[#141416] shadow-[2px_2px_0px_#141416]'
-                  : 'border-[#141416]/20 bg-white text-zinc-600'
-              }`}
-            >
-              <div className="truncate">{col.title}</div>
-              <div className="font-mono text-[10px] opacity-75">{count}</div>
-            </button>
-          );
-        })}
-      </div>
-
       {/* Kanban Board */}
       {boardLoading ? (
         <KanbanBoardSkeleton />
@@ -349,24 +325,8 @@ export function DashboardPage() {
           onDragStart={handleDragStart}
           onDragEnd={handleDragEnd}
         >
-          {/* Desktop / Tablet Grid */}
-          <div className="hidden md:grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
             {COLUMNS.map((col) => (
-              <KanbanColumn
-                key={col.status}
-                status={col.status}
-                title={col.title}
-                dotColor={col.dotColor}
-                tasks={filteredBoard[col.status]}
-                isAdmin={isAdmin}
-                onDeleteTask={(id) => deleteTask.mutate(id)}
-              />
-            ))}
-          </div>
-
-          {/* Mobile Single Active Column */}
-          <div className="md:hidden">
-            {COLUMNS.filter((c) => c.status === mobileColumn).map((col) => (
               <KanbanColumn
                 key={col.status}
                 status={col.status}
